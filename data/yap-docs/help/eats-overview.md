@@ -1,6 +1,6 @@
 ---
 id: help-033
-title: Yap Eats: how ordering works
+title: "Yap Eats: how ordering works"
 url: https://help.yap.app/eats/overview
 access: public
 category: eats

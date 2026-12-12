@@ -1,17 +1,8 @@
 from pathlib import Path
 
+import frontmatter
+
 FIELDS = ("id", "title", "url", "access", "updated")
-
-
-def parse(raw):
-    """Split '---' front matter (flat key: value) from the body."""
-    _, head, body = raw.split("---\n", 2)
-    meta = {}
-    for line in head.splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.split(" #")[0].strip().strip('"\'')
-    return meta, body.strip()
 
 
 def load_docs(folder):
@@ -19,7 +10,8 @@ def load_docs(folder):
     for path in sorted(Path(folder).rglob("*.md")):
         if path.name == "README.md":
             continue
-        meta, text = parse(path.read_text(encoding="utf-8"))
+        meta, text = frontmatter.parse(path.read_text(encoding="utf-8"))
+        meta["updated"] = str(meta.get("updated") or "")  # YAML gives a date; keep it JSON-safe
         missing = [f for f in FIELDS if not meta.get(f)]
         if missing:
             raise ValueError(f"{path}: missing front matter {missing}")
@@ -37,4 +29,5 @@ if __name__ == "__main__":
     assert rb["title"] == "Runbook: creator payout holds", rb["title"]
     assert next(d for d in docs if d["id"] == "help-023")["status"] == "archived"
     assert all(d["text"] and not d["text"].startswith("---") for d in docs)
+    assert all(isinstance(d["updated"], str) for d in docs)
     print(f"ok: {len(docs)} docs")

@@ -21,8 +21,8 @@ def load_docs(folder):
 
 
 def chunk_words(text, size=120, overlap=30):
-    if overlap >= size:
-        raise ValueError(f"overlap ({overlap}) must be smaller than size ({size})")
+    if not 0 <= overlap < size:
+        raise ValueError(f"overlap ({overlap}) must be at least 0 and smaller than size ({size})")
     words = text.split()
     step = size - overlap
     chunks = []
@@ -57,7 +57,7 @@ if __name__ == "__main__":
     assert len(chunk_words("w " * 120)) == 1  # exact fit: no overlap-only tail
     nums = [str(n) for n in range(130)]
     assert chunk_words(" ".join(nums)) == [" ".join(nums[:120]), " ".join(nums[90:])]
-    for overlap in (120, 121):
+    for overlap in (-5, 120, 121):
         try:
             chunk_words("w", size=120, overlap=overlap)
         except ValueError:

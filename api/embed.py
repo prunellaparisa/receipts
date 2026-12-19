@@ -8,10 +8,11 @@ from ingest import load_docs, make_chunks
 
 ROOT = Path(__file__).parent.parent
 INDEX = ROOT / "index"
+MODEL_NAME = "BAAI/bge-small-en-v1.5"
 
 
 def embed(texts):
-    model = TextEmbedding("BAAI/bge-small-en-v1.5")
+    model = TextEmbedding(MODEL_NAME)
     vectors = np.array(list(model.embed(texts)), dtype=np.float32)
     return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 

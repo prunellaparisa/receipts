@@ -11,3 +11,4 @@ node_modules/
 *.npy
 index/
 .DS_Store
+.vscode/

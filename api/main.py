@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+import anthropic
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from answer import answer
@@ -34,4 +35,7 @@ def search_docs(body: SearchRequest):
 @app.post("/ask")
 def ask(body: AskRequest):
     # Same rule as /search: access is never the caller's choice.
-    return answer(body.question, access="public")
+    try:
+        return answer(body.question, access="public")
+    except (anthropic.RateLimitError, anthropic.APIConnectionError) as e:
+        raise HTTPException(503, "The assistant is busy right now. Please try again in a minute.") from e

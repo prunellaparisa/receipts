@@ -37,16 +37,19 @@ def cited_sources(text, hits):
 def answer(question, access="public"):
     start = time.perf_counter()
     hits = search(question, k=5, access=access)
+    retrieved = time.perf_counter()
     response = CLIENT.beta.messages.create(
         model="claude-opus-5-5",
-        max_tokens=1024,
+        max_tokens=4000,  # thinking counts towards this too
         output_config={"effort": "low"},  # simple Q&A doesn't need deep thinking
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",  # if a request gets declined, another model retries it
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": f"{pack_context(hits)}\n\nQuestion: {question}"}],
     )
-    if response.stop_reason == "refusal":
+    done = time.perf_counter()
+    # A cut-off answer may be missing its caveats or citations, so don't show it.
+    if response.stop_reason in ("refusal", "max_tokens"):
         text = DECLINED
     else:
         text = "".join(b.text for b in response.content if b.type == "text")
@@ -55,7 +58,8 @@ def answer(question, access="public"):
         "sources": cited_sources(text, hits),
         "input_tokens": response.usage.input_tokens,
         "output_tokens": response.usage.output_tokens,
-        "latency_ms": round((time.perf_counter() - start) * 1000),
+        "retrieval_ms": round((retrieved - start) * 1000),
+        "llm_ms": round((done - retrieved) * 1000),
     }
 
 

@@ -22,7 +22,8 @@ def search(query, k=5, access="public"):
     allowed = np.flatnonzero(PUBLIC) if access == "public" else np.arange(len(CHUNKS))
     top = allowed[np.argsort(-scores[allowed])[:k]]
     return [{"chunk_id": CHUNKS[i]["chunk_id"], "title": CHUNKS[i]["title"],
-             "url": CHUNKS[i]["url"], "score": float(scores[i])} for i in top]
+             "url": CHUNKS[i]["url"], "text": CHUNKS[i]["text"],
+             "score": float(scores[i])} for i in top]
 
 
 if __name__ == "__main__":
@@ -33,7 +34,7 @@ if __name__ == "__main__":
         print(f"{r['score']:.3f}  {r['chunk_id']:10}  {r['title']}")
 
     assert len(public) == 5 and len(staff) == 5
-    assert public[0].keys() == {"chunk_id", "title", "url", "score"}
+    assert public[0].keys() == {"chunk_id", "title", "url", "text", "score"}
     public_ids = {c["chunk_id"] for c in CHUNKS if c["access"] == "public"}
     assert all(r["chunk_id"] in public_ids for r in public), "staff chunk leaked to public"
     assert all(a["score"] >= b["score"] for a, b in zip(staff, staff[1:]))

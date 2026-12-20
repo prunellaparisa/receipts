@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field
 
+from answer import answer
 from search import search
 
 app = FastAPI()
@@ -13,6 +14,12 @@ class SearchRequest(BaseModel):
     k: int = Field(default=5, ge=1, le=20)
 
 
+class AskRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str = Field(min_length=1, max_length=500)
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -22,3 +29,9 @@ def health():
 def search_docs(body: SearchRequest):
     # Access is fixed here, never read from the request, so callers can't ask for staff docs.
     return search(body.query, k=body.k, access="public")
+
+
+@app.post("/ask")
+def ask(body: AskRequest):
+    # Same rule as /search: access is never the caller's choice.
+    return answer(body.question, access="public")

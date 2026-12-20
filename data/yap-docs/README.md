@@ -10,7 +10,7 @@ Every file starts with YAML front matter:
 ```yaml
 id: help-022          # stable doc id, use it to upsert chunks
 title: Refund policy
-url: https://help.yap.app/billing/refunds   # what you cite
+url: https://help.yap.app/billing/refunds   # made up; citations link to the file on GitHub (see api/ingest.py)
 access: public        # public | staff, your permission filter
 category: billing
 updated: 2026-11-01

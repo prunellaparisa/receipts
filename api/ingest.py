@@ -3,6 +3,8 @@ from pathlib import Path
 import frontmatter
 
 FIELDS = ("id", "title", "url", "access", "updated")
+# Citations link here. The docs' own URLs are made up, and yap.app is someone else's real site.
+DOCS_URL = "https://github.com/prunellaparisa/receipts/blob/main/data/yap-docs"
 
 
 def load_docs(folder):
@@ -15,6 +17,7 @@ def load_docs(folder):
         missing = [f for f in FIELDS if not meta.get(f)]
         if missing:
             raise ValueError(f"{path}: missing front matter {missing}")
+        meta["url"] = f"{DOCS_URL}/{path.relative_to(folder).as_posix()}"
         docs.append({**{f: meta[f] for f in FIELDS},
                      "status": meta.get("status", "active"), "text": text})
     return docs
@@ -52,6 +55,7 @@ if __name__ == "__main__":
     assert next(d for d in docs if d["id"] == "help-023")["status"] == "archived"
     assert all(d["text"] and not d["text"].startswith("---") for d in docs)
     assert all(isinstance(d["updated"], str) for d in docs)
+    assert next(d for d in docs if d["id"] == "help-005")["url"] == f"{DOCS_URL}/help/account-locked.md"
 
     assert len(chunk_words("w " * 50)) == 1
     assert len(chunk_words("w " * 120)) == 1  # exact fit: no overlap-only tail

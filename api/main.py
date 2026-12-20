@@ -4,12 +4,16 @@ import time
 
 import anthropic
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 from answer import answer
 from search import search
 
+ALLOWED_ORIGINS = ["http://localhost:3000"]  # add the Vercel domain here, with https:// and no trailing slash
+
 app = FastAPI()
+app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["POST"], allow_headers=["Content-Type"])
 
 ASKS_PER_MINUTE = 10
 asks = {}  # IP -> questions asked in the current minute
@@ -98,4 +102,11 @@ if __name__ == "__main__":
     codes = [ask_from("10.0.0.1", f"6.6.6.{n}, 3.3.3.3").status_code for n in range(11)]
     assert codes[-1] == 429 and list(asks) == ["3.3.3.3"], "faked IPs got around the limit"
     assert ask_from("10.0.0.1", "4.4.4.4").status_code == 422, "visitors share one limit on Cloud Run"
+
+    def preflight(origin):
+        headers = {"Origin": origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}
+        return TestClient(app).options("/ask", headers=headers).headers.get("access-control-allow-origin")
+
+    assert preflight(ALLOWED_ORIGINS[0]) == ALLOWED_ORIGINS[0]
+    assert preflight("https://evil.example") is None, "CORS allows any site"
     print("ok")

@@ -2,7 +2,8 @@
   "run": {
     "git_sha": "e57bcd4a5357332eaeb4d7dc2a77860c37f7f3c8",
     "model": "BAAI/bge-small-en-v1.5",
-    "mode": "hybrid"
+    "mode": "hybrid",
+    "note": "Run at e57bcd4, a local commit later replaced by a78071e, which is the one in main. The code is identical in both."
   },
   "k": 5,
   "overall": {

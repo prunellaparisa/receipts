@@ -1,4 +1,9 @@
 {
+  "run": {
+    "git_sha": "4e802d902b943585e0f415a0d0005d2c3b5863f6",
+    "model": "BAAI/bge-small-en-v1.5",
+    "note": "Added after the run, which was done just before this commit."
+  },
   "k": 5,
   "overall": {
     "questions": 36,

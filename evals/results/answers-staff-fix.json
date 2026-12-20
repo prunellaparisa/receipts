@@ -1,4 +1,9 @@
 {
+  "run": {
+    "git_sha": "c81cfcb2a78dda2fb6a3af25777fbe34055f380e",
+    "model": "claude-opus-5-5",
+    "note": "Added after the run, which was done just before this commit."
+  },
   "summary": {
     "questions": 44,
     "pass_rate": 0.977,

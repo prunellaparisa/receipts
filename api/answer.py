@@ -7,6 +7,7 @@ import anthropic
 from search import search
 
 CLIENT = anthropic.Anthropic()
+MODEL = "claude-opus-5-5"
 
 SYSTEM_PROMPT = """You are the Yap help assistant. Each message gives you numbered <chunk> excerpts from Yap's documentation, then a question.
 
@@ -49,7 +50,7 @@ def answer(question, access="public"):
     hits = search(question, k=5, access=access)
     retrieved = time.perf_counter()
     response = CLIENT.beta.messages.create(
-        model="claude-opus-5-5",
+        model=MODEL,
         max_tokens=4000,  # thinking counts towards this too
         output_config={"effort": "low"},  # simple Q&A doesn't need deep thinking
         betas=["server-side-fallback-2026-07-01"],

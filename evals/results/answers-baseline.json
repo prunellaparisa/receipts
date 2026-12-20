@@ -1,4 +1,9 @@
 {
+  "run": {
+    "git_sha": "c5d71c370357357650c7de64a844263c47c10916",
+    "model": "claude-opus-5-5",
+    "note": "Added after the run. run_answers.py was first committed in c81cfcb."
+  },
   "summary": {
     "questions": 44,
     "pass_rate": 0.909,

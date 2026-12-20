@@ -1,3 +1,4 @@
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -5,6 +6,8 @@ from pathlib import Path
 EVALS = Path(__file__).parent
 sys.path.insert(0, str(EVALS.parent / "api"))
 
+from embed import MODEL_NAME  # noqa: E402
+from run_info import git_sha  # noqa: E402
 from search import search  # noqa: E402
 
 K = 5
@@ -26,6 +29,11 @@ def average(rows):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", required=True, help="file name in evals/results, e.g. retrieval-keyword-search.json")
+    out = EVALS / "results" / parser.parse_args().out
+    meta = {"git_sha": git_sha(), "model": MODEL_NAME}
+
     assert score(["a", "b"], ["x", "a", "a"]) == {"hit@5": 1, "recall@5": 0.5, "mrr": 0.5}
     assert score(["a"], ["x", "y"]) == {"hit@5": 0, "recall@5": 0.0, "mrr": 0.0}
 
@@ -54,8 +62,7 @@ if __name__ == "__main__":
         print(f"  {r['id']} [{r['type']}] {r['question']}\n"
               f"    missing: {', '.join(missing)}\n    got:     {', '.join(r['retrieved'])}")
 
-    out = EVALS / "results" / "retrieval-baseline.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps({"k": K, "overall": overall, "by_type": by_type, "results": results},
+    out.write_text(json.dumps({"run": meta, "k": K, "overall": overall, "by_type": by_type, "results": results},
                               indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nsaved {out.relative_to(EVALS.parent)}")
+    print(f"\nsaved {out}\n{meta['model']} at {meta['git_sha']}")

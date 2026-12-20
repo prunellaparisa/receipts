@@ -1,4 +1,5 @@
 """Grades real answers from Claude, so every run costs money (the total is printed at the end)."""
+import argparse
 import json
 import statistics
 import sys
@@ -8,7 +9,8 @@ from pathlib import Path
 EVALS = Path(__file__).parent
 sys.path.insert(0, str(EVALS.parent / "api"))
 
-from answer import answer, normalise  # noqa: E402
+from answer import MODEL, answer, normalise  # noqa: E402
+from run_info import git_sha  # noqa: E402
 
 INPUT_PRICE, OUTPUT_PRICE = 4 / 1_000_000, 20 / 1_000_000  # claude-opus-5-5, USD per token
 
@@ -38,6 +40,11 @@ def run(q):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, help="file name in evals/results, e.g. answers-keyword-search.json")
+    out = EVALS / "results" / parser.parse_args().out
+    meta = {"git_sha": git_sha(), "model": MODEL}  # read before the run, in case files change during it
+
     fake = {"answer": "I DON’T know [1]", "sources": [{"chunk_id": "a#1"}], "input_tokens": 1_000_000, "output_tokens": 0}
     checked = grade({"must_include": ["I don't know"], "must_not_include": ["200"], "expected_docs": ["a"]}, fake)
     assert checked["pass"] and checked["citation_hit"] and checked["dont_know"] and checked["cost_usd"] == 4
@@ -82,8 +89,7 @@ if __name__ == "__main__":
             print(f"\n{r['id']} [{r['type']}, {r['access']}] {r['question']}\n  pass: {r['pass']}, "
                   f"missing: {r['missing']}, forbidden: {r['forbidden']}, citation hit: {r['citation_hit']}\n  {r['answer']}")
 
-    out = EVALS / "results" / "answers-baseline.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps({"summary": summary, "results": results}, indent=2, ensure_ascii=False) + "\n",
+    out.write_text(json.dumps({"run": meta, "summary": summary, "results": results}, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
-    print(f"\nsaved {out.relative_to(EVALS.parent)}")
+    print(f"\nsaved {out}\n{meta['model']} at {meta['git_sha']}")

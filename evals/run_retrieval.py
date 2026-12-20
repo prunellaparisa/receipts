@@ -8,7 +8,7 @@ sys.path.insert(0, str(EVALS.parent / "api"))
 
 from embed import MODEL_NAME  # noqa: E402
 from run_info import git_sha  # noqa: E402
-from search import search  # noqa: E402
+from search import MODES, search  # noqa: E402
 
 K = 5
 METRICS = ("hit@5", "recall@5", "mrr")
@@ -31,8 +31,10 @@ def average(rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, help="file name in evals/results, e.g. retrieval-keyword-search.json")
-    out = EVALS / "results" / parser.parse_args().out
-    meta = {"git_sha": git_sha(), "model": MODEL_NAME}
+    parser.add_argument("--mode", choices=MODES, default="hybrid")
+    args = parser.parse_args()
+    out = EVALS / "results" / args.out
+    meta = {"git_sha": git_sha(), "model": MODEL_NAME, "mode": args.mode}
 
     assert score(["a", "b"], ["x", "a", "a"]) == {"hit@5": 1, "recall@5": 0.5, "mrr": 0.5}
     assert score(["a"], ["x", "y"]) == {"hit@5": 0, "recall@5": 0.0, "mrr": 0.0}
@@ -41,7 +43,7 @@ if __name__ == "__main__":
     questions = [q for q in map(json.loads, lines) if q["expected_docs"]]
     results = []
     for q in questions:
-        hits = search(q["question"], k=K, access=q["access"])
+        hits = search(q["question"], k=K, access=q["access"], mode=args.mode)
         got = [h["chunk_id"].split("#")[0] for h in hits]
         results.append({**{f: q[f] for f in ("id", "type", "access", "question", "expected_docs")},
                         "retrieved": got, **score(q["expected_docs"], got)})
@@ -65,4 +67,4 @@ if __name__ == "__main__":
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({"run": meta, "k": K, "overall": overall, "by_type": by_type, "results": results},
                               indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nsaved {out}\n{meta['model']} at {meta['git_sha']}")
+    print(f"\nsaved {out}\n{meta['model']} ({meta['mode']}) at {meta['git_sha']}")

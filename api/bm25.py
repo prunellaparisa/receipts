@@ -10,17 +10,24 @@ from embed import INDEX
 K1 = 1.5  # how quickly repeating a word stops helping
 B = 0.75  # how much long chunks are marked down
 
-# Skipped in queries. With so few chunks, IDF takes "what" for a rare word, and a title like
-# "Upload errors and what they mean" then beats the chunk that has the actual error code.
-STOPWORDS = set("""a an the is are was be do does did what how why when where who which i my me
-you your it its of to in on for and or if can""".split())
-
 CHUNKS = json.loads((INDEX / "chunks.json").read_text(encoding="utf-8"))
+
+
+def stem(word):
+    # ponytail: only plurals, so "paid" still won't match "payout". Try snowballstemmer if that matters.
+    plural = len(word) > 3 and word.isalpha() and word.endswith("s") and not word.endswith("ss")
+    return word[:-1] if plural else word
 
 
 def tokenize(text):
     # Hyphenated words stay whole, so "E-3301" is one term, not "e" and "3301".
-    return re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", text.lower())
+    return [stem(w) for w in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", text.lower())]
+
+
+# Skipped in queries. With so few chunks, IDF takes "what" for a rare word, and a title like
+# "Upload errors and what they mean" then beats the chunk that has the actual error code.
+STOPWORDS = set(tokenize("""a an the is are was be do does did what how why when where who which i my me
+you your it its of to in on for and or if can"""))
 
 
 def build_index(texts):
@@ -54,7 +61,10 @@ def bm25_scores(query, postings=POSTINGS, lengths=LENGTHS):
 
 
 if __name__ == "__main__":
-    assert tokenize("Error **E-3301** means: don't") == ["error", "e-3301", "means", "don", "t"]
+    assert tokenize("Error **E-3301** means: don't") == ["error", "e-3301", "mean", "don", "t"]
+
+    assert tokenize("Creators' address is 30s") == ["creator", "address", "is", "30s"]
+    assert "doe" in STOPWORDS, "stopwords must be stemmed like queries"
 
     postings, lengths = build_index(["cat cat dog", "dog"])
     assert postings == {"cat": {0: 2}, "dog": {0: 1, 1: 1}} and lengths == [3, 1]

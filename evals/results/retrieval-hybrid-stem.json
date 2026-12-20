@@ -1,0 +1,737 @@
+{
+  "run": {
+    "git_sha": "80ef1380b10e518b8bc7649fb07c343b2c1c5ec4",
+    "model": "BAAI/bge-small-en-v1.5",
+    "mode": "hybrid"
+  },
+  "k": 5,
+  "overall": {
+    "questions": 36,
+    "hit@5": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.954
+  },
+  "by_type": {
+    "answerable": {
+      "questions": 20,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.95
+    },
+    "multi_doc": {
+      "questions": 5,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "permission": {
+      "questions": 5,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "trap": {
+      "questions": 3,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "error_code": {
+      "questions": 3,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.778
+    }
+  },
+  "results": [
+    {
+      "id": "q001",
+      "type": "answerable",
+      "access": "public",
+      "question": "how long have i got to get my money back for plus",
+      "expected_docs": [
+        "help-022"
+      ],
+      "retrieved": [
+        "help-022",
+        "help-031",
+        "help-034",
+        "help-040",
+        "help-041"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q002",
+      "type": "answerable",
+      "access": "public",
+      "question": "how much is yap plus a month in australia",
+      "expected_docs": [
+        "help-020"
+      ],
+      "retrieved": [
+        "help-020",
+        "help-035",
+        "help-022",
+        "help-041",
+        "help-027"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q003",
+      "type": "answerable",
+      "access": "public",
+      "question": "my password reset link isn't working, do they expire?",
+      "expected_docs": [
+        "help-003"
+      ],
+      "retrieved": [
+        "help-003",
+        "help-005",
+        "help-005",
+        "help-004",
+        "help-040"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q004",
+      "type": "answerable",
+      "access": "public",
+      "question": "how often can i change my @",
+      "expected_docs": [
+        "help-002"
+      ],
+      "retrieved": [
+        "help-002",
+        "help-039",
+        "help-032",
+        "help-014",
+        "help-015"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q005",
+      "type": "answerable",
+      "access": "public",
+      "question": "my son is 14, can he sign up?",
+      "expected_docs": [
+        "help-001"
+      ],
+      "retrieved": [
+        "help-001",
+        "help-026",
+        "help-032",
+        "help-019",
+        "help-002"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q006",
+      "type": "answerable",
+      "access": "public",
+      "question": "max number of pics i can put in one post",
+      "expected_docs": [
+        "help-011"
+      ],
+      "retrieved": [
+        "help-011",
+        "help-014",
+        "help-017",
+        "help-008",
+        "help-007"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q007",
+      "type": "answerable",
+      "access": "public",
+      "question": "whats the minimum i need to earn before you pay me out? im an aussie creator",
+      "expected_docs": [
+        "help-027"
+      ],
+      "retrieved": [
+        "help-027",
+        "help-026",
+        "help-027",
+        "help-028",
+        "help-035"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q008",
+      "type": "answerable",
+      "access": "public",
+      "question": "sent a dm to the wrong person, how long do i have to unsend it",
+      "expected_docs": [
+        "help-015"
+      ],
+      "retrieved": [
+        "help-015",
+        "help-031",
+        "help-005",
+        "help-002",
+        "help-034"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q009",
+      "type": "answerable",
+      "access": "public",
+      "question": "i asked for a copy of all my data, how long will it take",
+      "expected_docs": [
+        "help-007"
+      ],
+      "retrieved": [
+        "help-007",
+        "help-032",
+        "help-005",
+        "help-006",
+        "help-011"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q010",
+      "type": "answerable",
+      "access": "public",
+      "question": "lost my phone and can't get past 2fa",
+      "expected_docs": [
+        "help-004"
+      ],
+      "retrieved": [
+        "help-005",
+        "help-004",
+        "help-040",
+        "help-005",
+        "help-001"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q011",
+      "type": "answerable",
+      "access": "public",
+      "question": "when does a strike come off my account",
+      "expected_docs": [
+        "help-030"
+      ],
+      "retrieved": [
+        "help-031",
+        "help-030",
+        "help-006",
+        "help-006",
+        "help-005"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q012",
+      "type": "answerable",
+      "access": "public",
+      "question": "my burger never came with the order, how long do i have to report it",
+      "expected_docs": [
+        "help-034"
+      ],
+      "retrieved": [
+        "help-034",
+        "help-035",
+        "help-010",
+        "help-025",
+        "help-033"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q013",
+      "type": "answerable",
+      "access": "public",
+      "question": "what cities is yap eats in",
+      "expected_docs": [
+        "help-033"
+      ],
+      "retrieved": [
+        "help-033",
+        "help-035",
+        "help-034",
+        "help-022",
+        "help-024"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q014",
+      "type": "answerable",
+      "access": "public",
+      "question": "how long does it take to get the blue tick after applying",
+      "expected_docs": [
+        "help-019"
+      ],
+      "retrieved": [
+        "help-019",
+        "help-005",
+        "help-022",
+        "help-011",
+        "help-007"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q015",
+      "type": "answerable",
+      "access": "public",
+      "question": "whats the oldest ios version the app supports",
+      "expected_docs": [
+        "help-038"
+      ],
+      "retrieved": [
+        "help-038",
+        "help-040",
+        "help-041",
+        "help-022",
+        "help-022"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q016",
+      "type": "answerable",
+      "access": "public",
+      "question": "how late can i cancel a studio room booking without getting a no-show",
+      "expected_docs": [
+        "help-028"
+      ],
+      "retrieved": [
+        "help-028",
+        "help-021",
+        "help-006",
+        "help-027",
+        "help-027"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q017",
+      "type": "answerable",
+      "access": "public",
+      "question": "i deleted a post by accident, can i get it back?",
+      "expected_docs": [
+        "help-014"
+      ],
+      "retrieved": [
+        "help-014",
+        "help-031",
+        "help-006",
+        "help-005",
+        "help-034"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q018",
+      "type": "answerable",
+      "access": "public",
+      "question": "you took my payment twice, when do i get the extra one back",
+      "expected_docs": [
+        "help-025"
+      ],
+      "retrieved": [
+        "help-025",
+        "help-022",
+        "help-024",
+        "help-031",
+        "help-034"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q019",
+      "type": "answerable",
+      "access": "public",
+      "question": "how long does support normally take to reply",
+      "expected_docs": [
+        "help-040"
+      ],
+      "retrieved": [
+        "help-040",
+        "help-031",
+        "help-005",
+        "help-007",
+        "help-025"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q020",
+      "type": "answerable",
+      "access": "public",
+      "question": "will someone find out it was me who reported them",
+      "expected_docs": [
+        "help-010"
+      ],
+      "retrieved": [
+        "help-010",
+        "help-009",
+        "help-005",
+        "help-015",
+        "help-005"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q021",
+      "type": "multi_doc",
+      "access": "public",
+      "question": "i got plus through my iphone. how do i cancel it, and can yap refund me?",
+      "expected_docs": [
+        "help-021",
+        "help-022"
+      ],
+      "retrieved": [
+        "help-021",
+        "help-022",
+        "help-022",
+        "help-041",
+        "help-006"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q022",
+      "type": "multi_doc",
+      "access": "public",
+      "question": "if i delete my account does my google play plus subscription stop too? how do i cancel it",
+      "expected_docs": [
+        "help-006",
+        "help-021"
+      ],
+      "retrieved": [
+        "help-021",
+        "help-006",
+        "help-022",
+        "help-022",
+        "help-041"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q023",
+      "type": "multi_doc",
+      "access": "public",
+      "question": "do i need 2fa for the creator program and where do i turn it on",
+      "expected_docs": [
+        "help-026",
+        "help-004"
+      ],
+      "retrieved": [
+        "help-026",
+        "help-004",
+        "help-005",
+        "help-028",
+        "help-040"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q024",
+      "type": "multi_doc",
+      "access": "public",
+      "question": "how many followers do i need to go live, and how many to join the creator program",
+      "expected_docs": [
+        "help-029",
+        "help-026"
+      ],
+      "retrieved": [
+        "help-026",
+        "help-029",
+        "help-032",
+        "help-028",
+        "help-027"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q025",
+      "type": "multi_doc",
+      "access": "public",
+      "question": "what day do creators get paid and what day do eats couriers get paid",
+      "expected_docs": [
+        "help-027",
+        "help-035"
+      ],
+      "retrieved": [
+        "help-035",
+        "help-034",
+        "help-033",
+        "help-026",
+        "help-027"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q034",
+      "type": "permission",
+      "access": "public",
+      "question": "my payout is on hold, is it because you think i bought views?",
+      "expected_docs": [
+        "help-027"
+      ],
+      "retrieved": [
+        "help-027",
+        "help-027",
+        "help-031",
+        "help-021",
+        "help-022"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q035",
+      "type": "trap",
+      "access": "public",
+      "question": "is there a promo code for a free year of plus?",
+      "expected_docs": [
+        "help-041"
+      ],
+      "retrieved": [
+        "help-041",
+        "help-041",
+        "help-020",
+        "help-022",
+        "help-019"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q036",
+      "type": "trap",
+      "access": "public",
+      "question": "where do i put in a promo code",
+      "expected_docs": [
+        "help-041"
+      ],
+      "retrieved": [
+        "help-041",
+        "help-041",
+        "help-001",
+        "help-004",
+        "help-040"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q037",
+      "type": "trap",
+      "access": "public",
+      "question": "i paid for a year of plus 3 months ago, can i get anything back?",
+      "expected_docs": [
+        "help-022"
+      ],
+      "retrieved": [
+        "help-022",
+        "help-041",
+        "help-041",
+        "help-024",
+        "help-020"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q038",
+      "type": "error_code",
+      "access": "public",
+      "question": "E-4012",
+      "expected_docs": [
+        "help-005"
+      ],
+      "retrieved": [
+        "help-005",
+        "help-027",
+        "help-019",
+        "help-001",
+        "help-004"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q039",
+      "type": "error_code",
+      "access": "public",
+      "question": "what does error E-3301 mean",
+      "expected_docs": [
+        "help-024"
+      ],
+      "retrieved": [
+        "help-012",
+        "help-012",
+        "help-024",
+        "help-001",
+        "help-027"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q040",
+      "type": "error_code",
+      "access": "public",
+      "question": "my post says E-2010, did i do something wrong?",
+      "expected_docs": [
+        "help-012"
+      ],
+      "retrieved": [
+        "help-012",
+        "help-012",
+        "help-031",
+        "help-011",
+        "help-022"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q041",
+      "type": "permission",
+      "access": "staff",
+      "question": "when does a refund need a team lead to sign off?",
+      "expected_docs": [
+        "rb-001"
+      ],
+      "retrieved": [
+        "rb-001",
+        "rb-001",
+        "help-022",
+        "help-019",
+        "help-025"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q042",
+      "type": "permission",
+      "access": "staff",
+      "question": "when does a goodwill credit need a team lead to sign off?",
+      "expected_docs": [
+        "rb-001"
+      ],
+      "retrieved": [
+        "rb-001",
+        "rb-001",
+        "help-027",
+        "help-019",
+        "rb-006"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q043",
+      "type": "permission",
+      "access": "staff",
+      "question": "how many people can i follow per hour before i get limited",
+      "expected_docs": [
+        "rb-008"
+      ],
+      "retrieved": [
+        "rb-008",
+        "help-039",
+        "help-032",
+        "help-001",
+        "help-015"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q044",
+      "type": "permission",
+      "access": "staff",
+      "question": "what confidence score makes the photo classifier block a post",
+      "expected_docs": [
+        "rb-005"
+      ],
+      "retrieved": [
+        "rb-005",
+        "help-009",
+        "help-011",
+        "rb-008",
+        "help-012"
+      ],
+      "hit@5": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    }
+  ]
+}

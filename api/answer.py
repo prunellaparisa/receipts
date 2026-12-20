@@ -17,6 +17,11 @@ SYSTEM_PROMPT = """You are the Yap help assistant. Each message gives you number
 
 Keep answers short and direct."""
 
+# Search has already checked access, so this only stops Claude withholding what staff may see.
+STAFF_NOTE = """
+
+The person asking is a verified Yap staff member. They are authorised to see everything in the chunks, including content marked staff only, so answer from it in full. If a chunk says something must not be shared with users, give the answer and mention that restriction."""
+
 DECLINED = "Sorry, I can't help with that one. Please contact Yap support through Settings > Help > Talk to a person."
 
 
@@ -49,7 +54,7 @@ def answer(question, access="public"):
         output_config={"effort": "low"},  # simple Q&A doesn't need deep thinking
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",  # if a request gets declined, another model retries it
-        system=SYSTEM_PROMPT,
+        system=SYSTEM_PROMPT + (STAFF_NOTE if access == "staff" else ""),
         messages=[{"role": "user", "content": f"{pack_context(hits)}\n\nQuestion: {question}"}],
     )
     done = time.perf_counter()

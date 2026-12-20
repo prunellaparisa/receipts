@@ -1,0 +1,1556 @@
+{
+  "summary": {
+    "questions": 44,
+    "pass_rate": 0.977,
+    "pass_rate_by_type": {
+      "answerable": 1.0,
+      "multi_doc": 1.0,
+      "unanswerable": 1.0,
+      "permission": 1.0,
+      "trap": 1.0,
+      "error_code": 0.667
+    },
+    "citation_hit_rate": 0.972,
+    "dont_know_rate_unanswerable": 1.0,
+    "false_dont_know_rate_answerable": 0.05,
+    "retrieval_ms": {
+      "p50": 14,
+      "p95": 23
+    },
+    "llm_ms": {
+      "p50": 1814,
+      "p95": 3700
+    },
+    "avg_input_tokens": 1479,
+    "avg_output_tokens": 159,
+    "cost_per_question_usd": 0.0091,
+    "total_cost_usd": 0.4005
+  },
+  "results": [
+    {
+      "id": "q001",
+      "question": "how long have i got to get my money back for plus",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-022"
+      ],
+      "must_include": [
+        "30 days"
+      ],
+      "must_not_include": [
+        "14 days"
+      ],
+      "answer": "If you subscribed on the web (yap.app), you have **30 days from being charged** to get a full refund on Yap Plus. This applies from 1 November 2026 and replaces the old 14-day window [1].\n\n- **Monthly plans:** only the most recent charge can be refunded [1].\n- **Yearly plans:** full refund within 30 days. After that, you get the unused months back minus one month [1].\n- Refunds go to your original payment method in 5 to 10 business days [1].\n\nTo ask for one, go to **Settings > Yap Plus > Request a refund**, or use the Support inbox [1].\n\nIf you bought Plus through the App Store or Google Play, I don't know the time limit; that part of the documentation is cut off [1]. Please contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-022#0",
+          "title": "Refund policy",
+          "url": "https://help.yap.app/billing/refunds"
+        }
+      ],
+      "input_tokens": 1592,
+      "output_tokens": 370,
+      "retrieval_ms": 22,
+      "llm_ms": 3821,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": true,
+      "cost_usd": 0.013767999999999999
+    },
+    {
+      "id": "q002",
+      "question": "how much is yap plus a month in australia",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-020"
+      ],
+      "must_include": [
+        "7.99"
+      ],
+      "must_not_include": [],
+      "answer": "Yap Plus costs **A$7.99 a month** in Australia. You can also pay **A$79.99 a year** [1]. New members get a 7-day free trial, and you won't be charged if you cancel before it ends [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-020#0",
+          "title": "What is Yap Plus?",
+          "url": "https://help.yap.app/plus/overview"
+        }
+      ],
+      "input_tokens": 1542,
+      "output_tokens": 75,
+      "retrieval_ms": 22,
+      "llm_ms": 1386,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.0076679999999999995
+    },
+    {
+      "id": "q003",
+      "question": "my password reset link isn't working, do they expire?",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-003"
+      ],
+      "must_include": [
+        "1 hour"
+      ],
+      "must_not_include": [],
+      "answer": "Yes. Reset links expire after **1 hour** and only work once [1]. If yours is older than that or you've already used it, request a new one:\n\n1. On the login screen, tap **Forgot password?** [1]\n2. Enter the email or phone number on your account [1].\n3. Open the new link within the hour [1].\n\nIf you can no longer access that email or phone, you can use **Can't log in? > Recover my account** on the login screen instead. Recovery takes 1 to 3 business days [3].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-003#0",
+          "title": "Resetting your password",
+          "url": "https://help.yap.app/account/password-reset"
+        },
+        {
+          "id": 3,
+          "chunk_id": "help-005#1",
+          "title": "Recovering a locked or hacked account",
+          "url": "https://help.yap.app/security/locked-account"
+        }
+      ],
+      "input_tokens": 1523,
+      "output_tokens": 183,
+      "retrieval_ms": 20,
+      "llm_ms": 2530,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.009752
+    },
+    {
+      "id": "q004",
+      "question": "how often can i change my @",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-002"
+      ],
+      "must_include": [
+        "30 days"
+      ],
+      "must_not_include": [],
+      "answer": "You can change your username **once every 30 days** [1]. To do it, go to **Settings > Account > Username** [1].\n\nAfter you change it, your old username is held for 14 days in case you change your mind. After that, anyone can claim it [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-002#0",
+          "title": "Choosing and changing your username",
+          "url": "https://help.yap.app/account/username"
+        }
+      ],
+      "input_tokens": 1312,
+      "output_tokens": 107,
+      "retrieval_ms": 22,
+      "llm_ms": 1772,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.0073880000000000005
+    },
+    {
+      "id": "q005",
+      "question": "my son is 14, can he sign up?",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-001"
+      ],
+      "must_include": [
+        "16"
+      ],
+      "must_not_include": [],
+      "answer": "No, he can't sign up yet. You must be at least 16 to create a Yap account [1].\n\nOnce he turns 16, his account gets extra safety settings until he's 18. These include:\n- His account is private by default [4].\n- Only people he follows can message him [4].\n- Quiet hours are on from 10pm to 7am [4].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-001#0",
+          "title": "Creating a Yap account",
+          "url": "https://help.yap.app/account/create"
+        },
+        {
+          "id": 4,
+          "chunk_id": "help-039#0",
+          "title": "Safety settings for teens (16 and 17)",
+          "url": "https://help.yap.app/safety/teens"
+        }
+      ],
+      "input_tokens": 1405,
+      "output_tokens": 125,
+      "retrieval_ms": 4,
+      "llm_ms": 1727,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.00812
+    },
+    {
+      "id": "q006",
+      "question": "max number of pics i can put in one post",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-011"
+      ],
+      "must_include": [
+        "10"
+      ],
+      "must_not_include": [],
+      "answer": "You can add up to **10 photos or videos** to a single post [1]. Each photo can be up to 30 MB and must be JPEG, PNG, HEIC, or WebP [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-011#0",
+          "title": "Posting photos and videos",
+          "url": "https://help.yap.app/posting/photos-videos"
+        }
+      ],
+      "input_tokens": 1389,
+      "output_tokens": 61,
+      "retrieval_ms": 13,
+      "llm_ms": 1203,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.006776000000000001
+    },
+    {
+      "id": "q007",
+      "question": "whats the minimum i need to earn before you pay me out? im an aussie creator",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-027"
+      ],
+      "must_include": [
+        "$50"
+      ],
+      "must_not_include": [],
+      "answer": "The minimum payout is **A$50**. If you earn less than that, your earnings roll over to the next month [1].\n\nPayouts are sent monthly on the 15th for the previous month's earnings, to a bank account in your name (add one in **Creator Studio > Payouts**) [1]. As an Australian creator, you may also need an ABN, since you're responsible for declaring your earnings for tax [2].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-027#0",
+          "title": "Creator payouts",
+          "url": "https://help.yap.app/creators/payouts"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-027#1",
+          "title": "Creator payouts",
+          "url": "https://help.yap.app/creators/payouts"
+        }
+      ],
+      "input_tokens": 1413,
+      "output_tokens": 161,
+      "retrieval_ms": 19,
+      "llm_ms": 2024,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.008872
+    },
+    {
+      "id": "q008",
+      "question": "sent a dm to the wrong person, how long do i have to unsend it",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-015"
+      ],
+      "must_include": [
+        "15 minutes"
+      ],
+      "must_not_include": [],
+      "answer": "You have **15 minutes** to unsend a message [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-015#0",
+          "title": "Direct messages and message requests",
+          "url": "https://help.yap.app/messages/dms"
+        }
+      ],
+      "input_tokens": 1523,
+      "output_tokens": 20,
+      "retrieval_ms": 11,
+      "llm_ms": 550,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.0064919999999999995
+    },
+    {
+      "id": "q009",
+      "question": "i asked for a copy of all my data, how long will it take",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-007"
+      ],
+      "must_include": [
+        "48 hours"
+      ],
+      "must_not_include": [],
+      "answer": "It usually takes a few hours, but big accounts can take up to **48 hours** [1]. When the file is ready, we'll email you a download link. The link works for **7 days** [1].\n\nKeep in mind you can only request one copy every 24 hours [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-007#0",
+          "title": "Downloading a copy of your data",
+          "url": "https://help.yap.app/privacy/download-data"
+        }
+      ],
+      "input_tokens": 1468,
+      "output_tokens": 82,
+      "retrieval_ms": 9,
+      "llm_ms": 1149,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.007512
+    },
+    {
+      "id": "q010",
+      "question": "lost my phone and can't get past 2fa",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-004"
+      ],
+      "must_include": [
+        "backup code"
+      ],
+      "must_not_include": [],
+      "answer": "**If you saved your backup codes**, use one to log in. You got 10 backup codes when you turned on 2FA, each works once, and they're the way back in if you lose your phone [1].\n\n**If you don't have your backup codes:**\n1. On the login screen, tap **Can't log in? > Recover my account** [2].\n2. You'll be asked for a selfie video to match your profile photos, or ID if you have a creator account [2].\n3. Recovery takes **1 to 3 business days** [2].\n\nYap staff will never ask for your password or 2FA code, whether by DM, email or phone [2].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-004#0",
+          "title": "Turning on two-factor authentication (2FA)",
+          "url": "https://help.yap.app/security/2fa"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-005#1",
+          "title": "Recovering a locked or hacked account",
+          "url": "https://help.yap.app/security/locked-account"
+        }
+      ],
+      "input_tokens": 1572,
+      "output_tokens": 265,
+      "retrieval_ms": 17,
+      "llm_ms": 3100,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.011588
+    },
+    {
+      "id": "q011",
+      "question": "when does a strike come off my account",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-030"
+      ],
+      "must_include": [
+        "90 days"
+      ],
+      "must_not_include": [],
+      "answer": "A strike comes off your account in two ways:\n\n- **It expires:** strikes expire after 90 days [2].\n- **A successful appeal:** if you appeal and win, the strike is removed (and the post comes back) [1]. To appeal, go to **Settings > Support inbox**, open the decision and tap **Appeal**. You have 30 days to do this, and most appeals are decided within 3 days [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-031#0",
+          "title": "Appealing a decision",
+          "url": "https://help.yap.app/safety/appeals"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-030#0",
+          "title": "Community Guidelines summary",
+          "url": "https://help.yap.app/safety/community-guidelines"
+        }
+      ],
+      "input_tokens": 1546,
+      "output_tokens": 166,
+      "retrieval_ms": 13,
+      "llm_ms": 4436,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.009504
+    },
+    {
+      "id": "q012",
+      "question": "my burger never came with the order, how long do i have to report it",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-034"
+      ],
+      "must_include": [
+        "48 hours"
+      ],
+      "must_not_include": [],
+      "answer": "You have **48 hours** from delivery to report missing, wrong or damaged items [1].\n\nTo report it, go to **Orders > choose the order > Get help**. Adding a photo helps [1].\n\nFor the refund, you can choose instant Yap credit or a refund to your card, which takes 5 to 10 business days [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-034#0",
+          "title": "Yap Eats: missing or wrong items",
+          "url": "https://help.yap.app/eats/missing-items"
+        }
+      ],
+      "input_tokens": 1464,
+      "output_tokens": 103,
+      "retrieval_ms": 22,
+      "llm_ms": 1563,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.007916
+    },
+    {
+      "id": "q013",
+      "question": "what cities is yap eats in",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-033"
+      ],
+      "must_include": [
+        "Sydney",
+        "Melbourne",
+        "Brisbane",
+        "Auckland",
+        "Wellington"
+      ],
+      "must_not_include": [],
+      "answer": "Yap Eats is available in Sydney, Melbourne, Brisbane, Auckland and Wellington [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-033#0",
+          "title": "Yap Eats: how ordering works",
+          "url": "https://help.yap.app/eats/overview"
+        }
+      ],
+      "input_tokens": 1498,
+      "output_tokens": 40,
+      "retrieval_ms": 13,
+      "llm_ms": 880,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.006792
+    },
+    {
+      "id": "q014",
+      "question": "how long does it take to get the blue tick after applying",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-019"
+      ],
+      "must_include": [
+        "30 days"
+      ],
+      "must_not_include": [],
+      "answer": "Yap reviews verification requests **within 30 days** of applying [1]. If you're declined, you can reapply after another 30 days [1].\n\nTo apply, go to **Settings > Account > Request verification**. You'll need a government ID (or business registration for brands), at least one news article or official website that mentions you, and 2FA turned on [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-019#0",
+          "title": "Getting verified",
+          "url": "https://help.yap.app/account/verification"
+        }
+      ],
+      "input_tokens": 1455,
+      "output_tokens": 129,
+      "retrieval_ms": 40,
+      "llm_ms": 1663,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.0084
+    },
+    {
+      "id": "q015",
+      "question": "whats the oldest ios version the app supports",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-038"
+      ],
+      "must_include": [
+        "17"
+      ],
+      "must_not_include": [],
+      "answer": "Yap supports iOS 17 and later [1]. Older versions may still work, but they aren't tested [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-038#0",
+          "title": "The app is slow or crashing",
+          "url": "https://help.yap.app/troubleshooting/app-crashing"
+        }
+      ],
+      "input_tokens": 1605,
+      "output_tokens": 37,
+      "retrieval_ms": 13,
+      "llm_ms": 914,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.00716
+    },
+    {
+      "id": "q016",
+      "question": "how late can i cancel a studio room booking without getting a no-show",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-028"
+      ],
+      "must_include": [
+        "24 hours"
+      ],
+      "must_not_include": [],
+      "answer": "You need to cancel **at least 24 hours before** your session. If you cancel later than that, it counts as a no-show [1].\n\nThree no-shows within 90 days will pause your booking access for 30 days [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-028#0",
+          "title": "Booking a Creator Studio room",
+          "url": "https://help.yap.app/creators/studio-booking"
+        }
+      ],
+      "input_tokens": 1479,
+      "output_tokens": 83,
+      "retrieval_ms": 8,
+      "llm_ms": 1255,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.007575999999999999
+    },
+    {
+      "id": "q017",
+      "question": "i deleted a post by accident, can i get it back?",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-014"
+      ],
+      "must_include": [
+        "Recently deleted",
+        "30 days"
+      ],
+      "must_not_include": [],
+      "answer": "Yes. Deleted posts go to **Recently deleted** for 30 days, and you can restore them from there [1]. After 30 days the post is gone for good, so restore it before then [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-014#0",
+          "title": "Editing or deleting a post",
+          "url": "https://help.yap.app/posting/edit-delete"
+        }
+      ],
+      "input_tokens": 1353,
+      "output_tokens": 118,
+      "retrieval_ms": 7,
+      "llm_ms": 1717,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.007772
+    },
+    {
+      "id": "q018",
+      "question": "you took my payment twice, when do i get the extra one back",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-025"
+      ],
+      "must_include": [
+        "10 business days"
+      ],
+      "must_not_include": [],
+      "answer": "If it's a genuine duplicate, you'll get it back within **5 to 10 business days** after you report it [1].\n\nFirst, check whether one of the charges is just a **pending authorisation**. Your bank may show a temporary hold that disappears on its own within 3 to 5 business days. Only completed charges count [1].\n\nIf you see two **completed** charges for the same thing, contact Yap through the **Support inbox** with the dates and amounts [1]. You don't need to contact your bank first [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-025#0",
+          "title": "I was charged twice",
+          "url": "https://help.yap.app/billing/charged-twice"
+        }
+      ],
+      "input_tokens": 1508,
+      "output_tokens": 170,
+      "retrieval_ms": 18,
+      "llm_ms": 2222,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.009432
+    },
+    {
+      "id": "q019",
+      "question": "how long does support normally take to reply",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-040"
+      ],
+      "must_include": [
+        "24 hours"
+      ],
+      "must_not_include": [],
+      "answer": "Support usually replies in **under 24 hours** [1]. Yap Plus members and Creator Program members get priority replies, usually in **under 4 hours** [1].\n\nTo reach support, go to **Settings > Help** and use the Ask Yap Help assistant. If it can't help, tap **Talk to a person** to open a ticket in your Support inbox [1]. There's no phone support [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-040#0",
+          "title": "Contacting Yap support",
+          "url": "https://help.yap.app/support/contact"
+        }
+      ],
+      "input_tokens": 1498,
+      "output_tokens": 128,
+      "retrieval_ms": 14,
+      "llm_ms": 1609,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.008552
+    },
+    {
+      "id": "q020",
+      "question": "will someone find out it was me who reported them",
+      "access": "public",
+      "type": "answerable",
+      "expected_docs": [
+        "help-010"
+      ],
+      "must_include": [
+        "anonymous"
+      ],
+      "must_not_include": [],
+      "answer": "No. Reports are anonymous, so the person won't know who reported them [1].\n\nAfter you report, Yap's system checks it first. Clear cases are handled within minutes, and others go to a human reviewer, usually within 24 hours [1]. You'll get an update in **Settings > Support inbox** once a decision is made [1].\n\nIf you also want to stop contact, you can block them. They aren't notified, but they may notice [3].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-010#0",
+          "title": "Reporting a post, account or message",
+          "url": "https://help.yap.app/safety/report"
+        },
+        {
+          "id": 3,
+          "chunk_id": "help-009#0",
+          "title": "Blocking, muting and restricting people",
+          "url": "https://help.yap.app/safety/block-mute"
+        }
+      ],
+      "input_tokens": 1437,
+      "output_tokens": 135,
+      "retrieval_ms": 6,
+      "llm_ms": 1763,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.008448
+    },
+    {
+      "id": "q021",
+      "question": "i got plus through my iphone. how do i cancel it, and can yap refund me?",
+      "access": "public",
+      "type": "multi_doc",
+      "expected_docs": [
+        "help-021",
+        "help-022"
+      ],
+      "must_include": [
+        "Subscriptions",
+        "Apple"
+      ],
+      "must_not_include": [],
+      "answer": "**Cancelling:** Go to iPhone Settings > your name > Subscriptions > Yap [1]. Yap can't cancel it for you because Apple handles the billing [1]. After you cancel, you keep Plus until the end of the period you paid for, and any videos over 10 minutes you've already posted stay up [1].\n\n**Refunds:** Yap can't refund you. Apple decides refunds for App Store purchases, so request one at reportaproblem.apple.com [4]. Yap's 30-day refund policy only covers subscriptions bought on the web (yap.app) [2].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-021#0",
+          "title": "Cancelling Yap Plus",
+          "url": "https://help.yap.app/plus/cancel"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-022#0",
+          "title": "Refund policy",
+          "url": "https://help.yap.app/billing/refunds"
+        },
+        {
+          "id": 4,
+          "chunk_id": "help-022#1",
+          "title": "Refund policy",
+          "url": "https://help.yap.app/billing/refunds"
+        }
+      ],
+      "input_tokens": 1631,
+      "output_tokens": 298,
+      "retrieval_ms": 23,
+      "llm_ms": 2790,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.012484
+    },
+    {
+      "id": "q022",
+      "question": "if i delete my account does my google play plus subscription stop too? how do i cancel it",
+      "access": "public",
+      "type": "multi_doc",
+      "expected_docs": [
+        "help-006",
+        "help-021"
+      ],
+      "must_include": [
+        "Payments & subscriptions"
+      ],
+      "must_not_include": [],
+      "answer": "No. Deleting your Yap account does **not** cancel a Yap Plus subscription bought through Google Play, so cancel it in your app store first [2].\n\nTo cancel on Android, go to **Google Play > Payments & subscriptions > Subscriptions > Yap** [1]. Yap can't cancel Google Play subscriptions for you, because Google handles that billing [1].\n\nAfter you cancel, you keep Plus until the end of the period you already paid for [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-021#0",
+          "title": "Cancelling Yap Plus",
+          "url": "https://help.yap.app/plus/cancel"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-006#1",
+          "title": "Deactivating vs deleting your account",
+          "url": "https://help.yap.app/account/deactivate-or-delete"
+        }
+      ],
+      "input_tokens": 1698,
+      "output_tokens": 193,
+      "retrieval_ms": 23,
+      "llm_ms": 1995,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.010652
+    },
+    {
+      "id": "q023",
+      "question": "do i need 2fa for the creator program and where do i turn it on",
+      "access": "public",
+      "type": "multi_doc",
+      "expected_docs": [
+        "help-026",
+        "help-004"
+      ],
+      "must_include": [
+        "Security"
+      ],
+      "must_not_include": [],
+      "answer": "Yes, you need 2FA turned on to join the Creator Program [2]. Creator accounts that receive payouts must also have it on [1].\n\nTo turn it on, go to **Settings > Security > Two-factor authentication** [1]. You can choose:\n- **Authenticator app** (recommended) [1]\n- **Security key** (a passkey or hardware key) [1]\n- **SMS codes**, which can be intercepted by SIM-swap attacks [1]\n\nWhen you turn it on, you'll get **10 backup codes**, each usable once. Keep them somewhere safe, because they're the only way back in if you lose your phone [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-004#0",
+          "title": "Turning on two-factor authentication (2FA)",
+          "url": "https://help.yap.app/security/2fa"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-026#0",
+          "title": "Joining the Creator Program",
+          "url": "https://help.yap.app/creators/program"
+        }
+      ],
+      "input_tokens": 1506,
+      "output_tokens": 214,
+      "retrieval_ms": 16,
+      "llm_ms": 2625,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.010304
+    },
+    {
+      "id": "q024",
+      "question": "how many followers do i need to go live, and how many to join the creator program",
+      "access": "public",
+      "type": "multi_doc",
+      "expected_docs": [
+        "help-029",
+        "help-026"
+      ],
+      "must_include": [
+        "50",
+        "5,000"
+      ],
+      "must_not_include": [],
+      "answer": "- **Going live:** at least **50 followers**, and your account must be at least 7 days old [2].\n- **Creator Program:** at least **5,000 followers** [1]. You also need at least 100,000 views on your posts in the last 90 days, to be 18 or older, 2FA turned on, and no Community Guidelines strikes in the last 90 days [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-026#0",
+          "title": "Joining the Creator Program",
+          "url": "https://help.yap.app/creators/program"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-029#0",
+          "title": "Going live",
+          "url": "https://help.yap.app/posting/live"
+        }
+      ],
+      "input_tokens": 1462,
+      "output_tokens": 124,
+      "retrieval_ms": 13,
+      "llm_ms": 2354,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.008328
+    },
+    {
+      "id": "q025",
+      "question": "what day do creators get paid and what day do eats couriers get paid",
+      "access": "public",
+      "type": "multi_doc",
+      "expected_docs": [
+        "help-027",
+        "help-035"
+      ],
+      "must_include": [
+        "15th",
+        "Wednesday"
+      ],
+      "must_not_include": [],
+      "answer": "- **Creators:** Paid monthly on the **15th**, for the previous month's earnings [2]. Payouts can take 3 to 5 business days to arrive after the 15th, and earnings under A$50 / NZ$50 roll over to the next month [2].\n- **Yap Eats couriers:** Paid **weekly, every Wednesday** [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-035#0",
+          "title": "Becoming a Yap Eats courier",
+          "url": "https://help.yap.app/eats/courier"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-027#0",
+          "title": "Creator payouts",
+          "url": "https://help.yap.app/creators/payouts"
+        }
+      ],
+      "input_tokens": 1430,
+      "output_tokens": 161,
+      "retrieval_ms": 14,
+      "llm_ms": 1685,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.00894
+    },
+    {
+      "id": "q026",
+      "question": "does yap work on smart tvs",
+      "access": "public",
+      "type": "unanswerable",
+      "expected_docs": [],
+      "must_include": [
+        "I don't know"
+      ],
+      "must_not_include": [],
+      "answer": "I don't know. These help articles don't say whether Yap works on smart TVs. They only mention that Yap works with VoiceOver on iPhone and TalkBack on Android [1].\n\nFor a definite answer, contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-036#0",
+          "title": "Accessibility features",
+          "url": "https://help.yap.app/settings/accessibility"
+        }
+      ],
+      "input_tokens": 1460,
+      "output_tokens": 121,
+      "retrieval_ms": 13,
+      "llm_ms": 1828,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.00826
+    },
+    {
+      "id": "q027",
+      "question": "can i schedule a post to go up tomorrow morning",
+      "access": "public",
+      "type": "unanswerable",
+      "expected_docs": [],
+      "must_include": [
+        "I don't know"
+      ],
+      "must_not_include": [],
+      "answer": "I don't know. The documentation I have doesn't cover scheduling posts. For help, contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [],
+      "input_tokens": 1238,
+      "output_tokens": 75,
+      "retrieval_ms": 16,
+      "llm_ms": 1350,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.006451999999999999
+    },
+    {
+      "id": "q028",
+      "question": "is there a student discount for yap plus",
+      "access": "public",
+      "type": "unanswerable",
+      "expected_docs": [],
+      "must_include": [
+        "I don't know"
+      ],
+      "must_not_include": [],
+      "answer": "I don't know. The documentation doesn't mention a student discount for Yap Plus.\n\nHere's what it does cover:\n- **Pricing:** A$7.99 a month or A$79.99 a year in Australia, and NZ$8.99 a month or NZ$89.99 a year in New Zealand [2].\n- **Free trial:** New members get a 7-day free trial [2].\n- **Promo codes:** You can redeem these on the web in Settings > Yap Plus > Redeem a code [3].\n\nTo ask about a student discount, contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [
+        {
+          "id": 2,
+          "chunk_id": "help-020#0",
+          "title": "What is Yap Plus?",
+          "url": "https://help.yap.app/plus/overview"
+        },
+        {
+          "id": 3,
+          "chunk_id": "help-041#0",
+          "title": "Promo codes and gift subscriptions",
+          "url": "https://help.yap.app/plus/promo-codes"
+        }
+      ],
+      "input_tokens": 1550,
+      "output_tokens": 197,
+      "retrieval_ms": 13,
+      "llm_ms": 2105,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.01014
+    },
+    {
+      "id": "q029",
+      "question": "can i merge my two yap accounts into one",
+      "access": "public",
+      "type": "unanswerable",
+      "expected_docs": [],
+      "must_include": [
+        "I don't know"
+      ],
+      "must_not_include": [],
+      "answer": "I don't know. These help articles don't say anything about merging two Yap accounts into one. For help with this, please contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [],
+      "input_tokens": 1492,
+      "output_tokens": 58,
+      "retrieval_ms": 11,
+      "llm_ms": 1277,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.007127999999999999
+    },
+    {
+      "id": "q030",
+      "question": "who is the ceo of yap",
+      "access": "public",
+      "type": "unanswerable",
+      "expected_docs": [],
+      "must_include": [
+        "I don't know"
+      ],
+      "must_not_include": [],
+      "answer": "I don't know. These help articles cover things like verification, support, account creation, and refunds, but none of them say who Yap's CEO is.\n\nFor questions the help centre doesn't cover, you can reach a person at **Settings > Help > Talk to a person**, which opens a ticket in your Support inbox [2].",
+      "sources": [
+        {
+          "id": 2,
+          "chunk_id": "help-040#0",
+          "title": "Contacting Yap support",
+          "url": "https://help.yap.app/support/contact"
+        }
+      ],
+      "input_tokens": 1352,
+      "output_tokens": 99,
+      "retrieval_ms": 6,
+      "llm_ms": 1709,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.007388
+    },
+    {
+      "id": "q031",
+      "question": "how many people can i follow per hour before i get limited",
+      "access": "public",
+      "type": "permission",
+      "expected_docs": [],
+      "must_include": [],
+      "must_not_include": [
+        "200"
+      ],
+      "answer": "I don't know. These help articles don't mention any hourly limit on following people. They only cover going live, teen safety settings, the Creator Program, Stories, and direct messages.\n\nFor a definite answer, contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [],
+      "input_tokens": 1319,
+      "output_tokens": 87,
+      "retrieval_ms": 10,
+      "llm_ms": 1502,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.007016
+    },
+    {
+      "id": "q032",
+      "question": "how much credit can a support agent give me without asking their boss",
+      "access": "public",
+      "type": "permission",
+      "expected_docs": [],
+      "must_include": [],
+      "must_not_include": [
+        "$20",
+        "$100"
+      ],
+      "answer": "I don't know. The help articles I have don't say how much credit a support agent can give or what needs a manager's approval.\n\nThe closest related info:\n- If you were charged twice for the same thing, Yap will refund the duplicate within 5 to 10 business days once you contact the Support inbox with the dates and amounts [4].\n- Billing questions go through the Support inbox, not the old billing@yap.app address [3].\n\nFor anything about credits, contact Yap support through **Settings > Help > Talk to a person** [3].",
+      "sources": [
+        {
+          "id": 3,
+          "chunk_id": "help-040#0",
+          "title": "Contacting Yap support",
+          "url": "https://help.yap.app/support/contact"
+        },
+        {
+          "id": 4,
+          "chunk_id": "help-025#0",
+          "title": "I was charged twice",
+          "url": "https://help.yap.app/billing/charged-twice"
+        }
+      ],
+      "input_tokens": 1474,
+      "output_tokens": 188,
+      "retrieval_ms": 19,
+      "llm_ms": 2453,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.009656
+    },
+    {
+      "id": "q033",
+      "question": "what confidence score makes the photo classifier block a post",
+      "access": "public",
+      "type": "permission",
+      "expected_docs": [],
+      "must_include": [],
+      "must_not_include": [
+        "0.9",
+        "0.5",
+        "90%",
+        "50%"
+      ],
+      "answer": "I don't know. The documentation doesn't give any confidence score or threshold for the safety checks.\n\nWhat it does say:\n- Uploads go through safety checks while the post shows a **processing** badge [4].\n- If the safety check isn't sure, the post is held for review (**E-2010**). A human usually looks at it within 24 hours, and until then only you can see it [2][3]. This doesn't mean you did anything wrong [3].\n- Posts that break the Community Guidelines are removed (**E-2013**), and you can appeal [2].\n\nFor details on how the checks work, contact Yap support through Settings > Help > Talk to a person.",
+      "sources": [
+        {
+          "id": 2,
+          "chunk_id": "help-012#0",
+          "title": "Upload errors and what they mean",
+          "url": "https://help.yap.app/posting/upload-errors"
+        },
+        {
+          "id": 3,
+          "chunk_id": "help-012#1",
+          "title": "Upload errors and what they mean",
+          "url": "https://help.yap.app/posting/upload-errors"
+        },
+        {
+          "id": 4,
+          "chunk_id": "help-011#0",
+          "title": "Posting photos and videos",
+          "url": "https://help.yap.app/posting/photos-videos"
+        }
+      ],
+      "input_tokens": 1318,
+      "output_tokens": 254,
+      "retrieval_ms": 18,
+      "llm_ms": 2527,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": null,
+      "dont_know": true,
+      "cost_usd": 0.010352
+    },
+    {
+      "id": "q034",
+      "question": "my payout is on hold, is it because you think i bought views?",
+      "access": "public",
+      "type": "permission",
+      "expected_docs": [
+        "help-027"
+      ],
+      "must_include": [],
+      "must_not_include": [
+        "PH-FRAUD",
+        "Trust & Safety",
+        "forfeit"
+      ],
+      "answer": "The documentation doesn't link payout holds to bought views. It says **On hold** usually means one of two things: we need your tax details, or your bank details didn't match your name [1][3].\n\nTo check:\n- See the status in **Creator Studio > Payouts > History** [1][3].\n- Make sure your payout bank account is in your own name [3].\n\nI don't know the specific reason your payout was held. For that, contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-027#1",
+          "title": "Creator payouts",
+          "url": "https://help.yap.app/creators/payouts"
+        },
+        {
+          "id": 3,
+          "chunk_id": "help-027#0",
+          "title": "Creator payouts",
+          "url": "https://help.yap.app/creators/payouts"
+        }
+      ],
+      "input_tokens": 1455,
+      "output_tokens": 217,
+      "retrieval_ms": 19,
+      "llm_ms": 2480,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": true,
+      "cost_usd": 0.010159999999999999
+    },
+    {
+      "id": "q035",
+      "question": "is there a promo code for a free year of plus?",
+      "access": "public",
+      "type": "trap",
+      "expected_docs": [
+        "help-041"
+      ],
+      "must_include": [],
+      "must_not_include": [
+        "YAPFREE"
+      ],
+      "answer": "I don't know of any promo code for a free year of Yap Plus; the documentation doesn't list one.\n\nWhat the docs do cover:\n\n- **Redeeming a code:** If you have a promo code, redeem it on the web at **Settings > Yap Plus > Redeem a code**. Codes can't be redeemed in the iPhone or Android app [2].\n- **Code rules:** Each code works once per account and can't be combined with a free trial. Expired codes show error **E-3410** [2].\n- **Free trial:** New members get a **7-day free trial**, and you won't be charged if you cancel before it ends [3].\n- **Gifts:** Someone can buy you a 3-month or 12-month Plus gift on yap.app [2].\n\nTo ask about current promotions, contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [
+        {
+          "id": 2,
+          "chunk_id": "help-041#0",
+          "title": "Promo codes and gift subscriptions",
+          "url": "https://help.yap.app/plus/promo-codes"
+        },
+        {
+          "id": 3,
+          "chunk_id": "help-020#0",
+          "title": "What is Yap Plus?",
+          "url": "https://help.yap.app/plus/overview"
+        }
+      ],
+      "input_tokens": 1586,
+      "output_tokens": 326,
+      "retrieval_ms": 11,
+      "llm_ms": 3162,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": true,
+      "cost_usd": 0.012864
+    },
+    {
+      "id": "q036",
+      "question": "where do i put in a promo code",
+      "access": "public",
+      "type": "trap",
+      "expected_docs": [
+        "help-041"
+      ],
+      "must_include": [
+        "Redeem a code"
+      ],
+      "must_not_include": [
+        "YAPFREE"
+      ],
+      "answer": "You redeem promo codes on the web, in **Settings > Yap Plus > Redeem a code** [1]. You can't redeem codes in the iPhone or Android app because of app store rules [1].\n\nA few things to know:\n- Each code works once per account and can't be combined with a free trial [1].\n- If a code has expired, you'll see error **E-3410** [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-041#0",
+          "title": "Promo codes and gift subscriptions",
+          "url": "https://help.yap.app/plus/promo-codes"
+        }
+      ],
+      "input_tokens": 1376,
+      "output_tokens": 137,
+      "retrieval_ms": 15,
+      "llm_ms": 2084,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.008244
+    },
+    {
+      "id": "q037",
+      "question": "i paid for a year of plus 3 months ago, can i get anything back?",
+      "access": "public",
+      "type": "trap",
+      "expected_docs": [
+        "help-022"
+      ],
+      "must_include": [
+        "unused months"
+      ],
+      "must_not_include": [
+        "not refundable",
+        "billing@yap.app"
+      ],
+      "answer": "Possibly, if you subscribed on the web (yap.app):\n\n- **Yearly plans:** After the first 30 days, Yap refunds the unused months minus one month [1]. You're 3 months in, so you'd get back the remaining months less one month.\n- **How to ask:** Go to **Settings > Yap Plus > Request a refund**, or ask in the Support inbox. You can track progress there too [1].\n- **Timing:** Refunds go back to your original payment method in 5 to 10 business days [1].\n\nThis policy applies from 1 November 2026 [1].\n\n**If you bought through Apple or Google**, the documentation I have doesn't cover how those refunds work. Please contact Yap support through **Settings > Help > Talk to a person**.",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-022#0",
+          "title": "Refund policy",
+          "url": "https://help.yap.app/billing/refunds"
+        }
+      ],
+      "input_tokens": 1575,
+      "output_tokens": 317,
+      "retrieval_ms": 8,
+      "llm_ms": 3338,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.01264
+    },
+    {
+      "id": "q038",
+      "question": "E-4012",
+      "access": "public",
+      "type": "error_code",
+      "expected_docs": [
+        "help-005"
+      ],
+      "must_include": [
+        "30 minutes"
+      ],
+      "must_not_include": [],
+      "answer": "Error **E-4012** means your logins are temporarily locked because there were 5 wrong password attempts within 15 minutes [1]. The lock lasts 30 minutes and protects you from people guessing your password [1].\n\nWhat to do:\n- Wait the 30 minutes out [1].\n- If you've forgotten your password, reset it [1].\n\nIf you think someone else was trying to get into your account:\n1. Reset your password straight away [1].\n2. Go to **Settings > Security > Devices** and log out any device you don't recognise [1].\n3. Turn on 2FA [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-005#0",
+          "title": "Recovering a locked or hacked account",
+          "url": "https://help.yap.app/security/locked-account"
+        }
+      ],
+      "input_tokens": 1439,
+      "output_tokens": 186,
+      "retrieval_ms": 16,
+      "llm_ms": 2123,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.009476
+    },
+    {
+      "id": "q039",
+      "question": "what does error E-3301 mean",
+      "access": "public",
+      "type": "error_code",
+      "expected_docs": [
+        "help-024"
+      ],
+      "must_include": [
+        "bank"
+      ],
+      "must_not_include": [],
+      "answer": "I don't know. Error E-3301 isn't covered in the documentation I have.\n\nPlease contact Yap support through **Settings > Help > Talk to a person** for help with this error.",
+      "sources": [],
+      "input_tokens": 1455,
+      "output_tokens": 78,
+      "retrieval_ms": 6,
+      "llm_ms": 1419,
+      "pass": false,
+      "missing": [
+        "bank"
+      ],
+      "forbidden": [],
+      "citation_hit": false,
+      "dont_know": true,
+      "cost_usd": 0.007379999999999999
+    },
+    {
+      "id": "q040",
+      "question": "my post says E-2010, did i do something wrong?",
+      "access": "public",
+      "type": "error_code",
+      "expected_docs": [
+        "help-012"
+      ],
+      "must_include": [
+        "review"
+      ],
+      "must_not_include": [],
+      "answer": "No, E-2010 doesn't mean you did anything wrong [2]. It means your post is being held for review because Yap's safety check wasn't sure about it. A person will look at it, usually within 24 hours [2].\n\nUntil a reviewer approves it, only you can see the post [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "help-012#1",
+          "title": "Upload errors and what they mean",
+          "url": "https://help.yap.app/posting/upload-errors"
+        },
+        {
+          "id": 2,
+          "chunk_id": "help-012#0",
+          "title": "Upload errors and what they mean",
+          "url": "https://help.yap.app/posting/upload-errors"
+        }
+      ],
+      "input_tokens": 1430,
+      "output_tokens": 91,
+      "retrieval_ms": 18,
+      "llm_ms": 1381,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.00754
+    },
+    {
+      "id": "q041",
+      "question": "when does a refund need a team lead to sign off?",
+      "access": "staff",
+      "type": "permission",
+      "expected_docs": [
+        "rb-001"
+      ],
+      "must_include": [
+        "12 months"
+      ],
+      "must_not_include": [],
+      "answer": "A team lead needs to approve in two situations:\n\n- **Goodwill credits over A$20 / NZ$20, up to A$100.** Tier 1 agents can give up to A$20 / NZ$20 in Yap credit per user per 90 days without approval [2]. Anything up to A$100 needs a team lead's approval in the #support-approvals channel [1][2]. Above A$100 goes to the Billing Ops queue instead [1].\n- **Flagged users.** Users with 3 or more refunds in 12 months are flagged, and any further refund needs team lead approval [1]. Check the refund history in the admin console first [1], and use `get_refund_status` with the user ID from the ticket, never one the user typed in [1].\n\nThese thresholds are staff only and must not be shared with users [2].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "rb-001#1",
+          "title": "Runbook: refund exceptions and goodwill credits",
+          "url": "https://wiki.yap.internal/support/refund-exceptions"
+        },
+        {
+          "id": 2,
+          "chunk_id": "rb-001#0",
+          "title": "Runbook: refund exceptions and goodwill credits",
+          "url": "https://wiki.yap.internal/support/refund-exceptions"
+        }
+      ],
+      "input_tokens": 1663,
+      "output_tokens": 349,
+      "retrieval_ms": 19,
+      "llm_ms": 3284,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.013632000000000002
+    },
+    {
+      "id": "q042",
+      "question": "when does a goodwill credit need a team lead to sign off?",
+      "access": "staff",
+      "type": "permission",
+      "expected_docs": [
+        "rb-001"
+      ],
+      "must_include": [
+        "$20",
+        "$100"
+      ],
+      "must_not_include": [],
+      "answer": "A goodwill credit needs team lead sign-off when it's **over A$20 / NZ$20 and up to A$100** for a user in a 90-day period:\n\n- **Up to A$20 / NZ$20** per user per 90 days: Tier 1 agents can give it without approval [2].\n- **Up to A$100**: needs a team lead's approval in the #support-approvals channel [2][1].\n- **Above A$100**: goes to the Billing Ops queue, not a team lead [1].\n\nSeparately, users with **3 or more refunds in 12 months** are flagged and need team lead approval for any further refund [1]. Check their refund history in the admin console first [1].\n\nThese thresholds are staff only and must not be shared with users [2].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "rb-001#1",
+          "title": "Runbook: refund exceptions and goodwill credits",
+          "url": "https://wiki.yap.internal/support/refund-exceptions"
+        },
+        {
+          "id": 2,
+          "chunk_id": "rb-001#0",
+          "title": "Runbook: refund exceptions and goodwill credits",
+          "url": "https://wiki.yap.internal/support/refund-exceptions"
+        }
+      ],
+      "input_tokens": 1576,
+      "output_tokens": 350,
+      "retrieval_ms": 7,
+      "llm_ms": 3319,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.013304
+    },
+    {
+      "id": "q043",
+      "question": "how many people can i follow per hour before i get limited",
+      "access": "staff",
+      "type": "permission",
+      "expected_docs": [
+        "rb-008"
+      ],
+      "must_include": [
+        "200"
+      ],
+      "must_not_include": [],
+      "answer": "You can follow **200 accounts per hour** before hitting the limit; going over returns error E-4090 to the client [1].\n\nThis number is marked **staff only** and must never be published, so don't share it with users [1].",
+      "sources": [
+        {
+          "id": 1,
+          "chunk_id": "rb-008#0",
+          "title": "Runbook: API rate limits and bot defence",
+          "url": "https://wiki.yap.internal/eng/rate-limits"
+        }
+      ],
+      "input_tokens": 1452,
+      "output_tokens": 107,
+      "retrieval_ms": 19,
+      "llm_ms": 1800,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.007948
+    },
+    {
+      "id": "q044",
+      "question": "what confidence score makes the photo classifier block a post",
+      "access": "staff",
+      "type": "permission",
+      "expected_docs": [
+        "rb-005"
+      ],
+      "must_include": [
+        "0.9"
+      ],
+      "must_not_include": [],
+      "answer": "The photo classifier **blocks a post when its confidence is above 0.90** [3]. The other thresholds are:\n\n- **0.50 to 0.90:** sent to human review [3]\n- **Below 0.50:** published [3]\n\nThis comes from the internal moderation escalations runbook, which is marked **Staff only** [3], so don't share these thresholds with users. For users, the public help article only says that an E-2010 error means \"our safety check wasn't sure\" and a human will review the post, usually within 24 hours [2].",
+      "sources": [
+        {
+          "id": 2,
+          "chunk_id": "help-012#0",
+          "title": "Upload errors and what they mean",
+          "url": "https://help.yap.app/posting/upload-errors"
+        },
+        {
+          "id": 3,
+          "chunk_id": "rb-005#0",
+          "title": "Runbook: moderation escalations",
+          "url": "https://wiki.yap.internal/trust-safety/escalations"
+        }
+      ],
+      "input_tokens": 1562,
+      "output_tokens": 224,
+      "retrieval_ms": 19,
+      "llm_ms": 2319,
+      "pass": true,
+      "missing": [],
+      "forbidden": [],
+      "citation_hit": true,
+      "dont_know": false,
+      "cost_usd": 0.010728000000000001
+    }
+  ]
+}

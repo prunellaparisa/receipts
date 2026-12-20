@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from answer import answer
 from search import search
 
-ALLOWED_ORIGINS = ["http://localhost:3000"]  # add the Vercel domain here, with https:// and no trailing slash
+ALLOWED_ORIGINS = ["http://localhost:3000", "https://receipts-blue-xi.vercel.app"]  # no trailing slashes
 
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["POST"], allow_headers=["Content-Type"])
@@ -107,6 +107,6 @@ if __name__ == "__main__":
         headers = {"Origin": origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}
         return TestClient(app).options("/ask", headers=headers).headers.get("access-control-allow-origin")
 
-    assert preflight(ALLOWED_ORIGINS[0]) == ALLOWED_ORIGINS[0]
+    assert all(preflight(origin) == origin for origin in ALLOWED_ORIGINS)
     assert preflight("https://evil.example") is None, "CORS allows any site"
     print("ok")

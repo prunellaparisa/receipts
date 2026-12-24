@@ -9,6 +9,7 @@ import pytest
 from mcp import Client
 
 import mcp_server
+import search
 
 
 @pytest.fixture
@@ -93,7 +94,8 @@ async def test_search_returns_only_public_docs(client):
     assert not result.is_error
     passages = result.structured_content["result"]
     assert len(passages) == 4
-    assert all("/help/" in p["url"] for p in passages)
+    public_ids = {c["chunk_id"] for c in search.CHUNKS if c["access"] == "public"}
+    assert all(p["chunk_id"] in public_ids for p in passages)
 
 
 @pytest.mark.anyio

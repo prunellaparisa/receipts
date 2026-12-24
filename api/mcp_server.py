@@ -15,7 +15,18 @@ from search import search
 ORDERS = {o["order_id"]: o for o in json.loads((ROOT / "data" / "orders.json").read_text(encoding="utf-8"))}
 TICKETS = ROOT / "tickets.json"  # {user_id: {idempotency_key: ticket}}
 
-server = MCPServer("receipts")
+# With the flag off, the model never hears of create_ticket: no tool, and no mention in the instructions.
+TICKETS_ENABLED = os.environ.get("RECEIPTS_ENABLE_CREATE_TICKET") == "1"
+
+# The client app shows these to the model, as advice on using the server as a whole.
+INSTRUCTIONS = """Support tools for Yap, a social app.
+Answer product and policy questions with search_docs, and cite the urls.
+Check the refund on a specific order with get_refund_status."""
+if TICKETS_ENABLED:
+    INSTRUCTIONS += """
+When the user asks for a person, support or a ticket, call create_ticket straight away, without searching first."""
+
+server = MCPServer("receipts", instructions=INSTRUCTIONS)
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True))
@@ -64,14 +75,19 @@ def get_refund_status(order_id: str) -> dict[str, str | None]:
 
 
 def create_ticket(subject: str, details: str, idempotency_key: str) -> dict[str, str]:
-    """Open a support ticket for the signed-in user, for a problem the help docs can't solve.
+    """Talk to a person: open a support ticket for the signed-in user.
 
-    Use this only when the user wants to contact support or agrees to a ticket. Try search_docs first
-    for questions about how things work. Returns the ticket_id, status, subject and created_at.
+    This tool is the "Talk to a person" button the help docs mention, so don't send the user to the app
+    to find it. When the user asks for a ticket, a human or support, call this directly, with no search
+    first. Don't open a ticket they haven't asked for or agreed to.
+
+    Returns the ticket_id, status, subject and created_at.
 
     Args:
-        subject: A one-line summary of the problem, at most 120 characters.
-        details: What happened and what the user needs, at most 2,000 characters.
+        subject: The problem in one line, at most 120 characters, e.g. "Refund for ord-1234 hasn't arrived".
+        details: What happened, what the user wants, and any order ids, dates or error codes they gave, at
+            most 2,000 characters. Use only what the user told you or a tool returned. If you don't know
+            what the problem is, ask the user first.
         idempotency_key: A new unique id, such as a UUID, for each new ticket. If a call fails or times
             out, retry with the same key: you get the same ticket back instead of a duplicate.
     """
@@ -104,8 +120,7 @@ def create_ticket(subject: str, details: str, idempotency_key: str) -> dict[str,
     return {key: ticket[key] for key in ("ticket_id", "status", "subject", "created_at")}
 
 
-# With the flag off the tool isn't registered, so the model never sees it.
-if os.environ.get("RECEIPTS_ENABLE_CREATE_TICKET") == "1":
+if TICKETS_ENABLED:
     server.tool(annotations=ToolAnnotations(
         read_only_hint=False, idempotent_hint=True, destructive_hint=False))(create_ticket)
 

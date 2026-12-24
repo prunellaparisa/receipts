@@ -1,6 +1,7 @@
 import fcntl
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -110,4 +111,7 @@ if os.environ.get("RECEIPTS_ENABLE_CREATE_TICKET") == "1":
 
 
 if __name__ == "__main__":
+    # Fail at startup with a clear reason, not on every call with a generic error.
+    if not os.environ.get("RECEIPTS_USER_ID", "").strip():
+        sys.exit("RECEIPTS_USER_ID isn't set. Set it in the env of your MCP client's config for this server.")
     server.run()

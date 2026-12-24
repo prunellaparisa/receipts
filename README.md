@@ -86,25 +86,28 @@ python ../evals/run_answers.py --out answers-local.json         # about $0.41
 
 ## MCP server
 
-`api/mcp_server.py` lets an MCP client such as Claude Code or Claude Desktop use Receipts as tools. It runs locally over stdio, and both tools are marked read-only.
+`api/mcp_server.py` lets an MCP client such as Claude Code or Claude Desktop use Receipts as tools. It runs locally over stdio. The first two tools are read-only; `create_ticket` writes, so it's off by default.
 
 | Tool | What it does |
 |---|---|
 | `search_docs(query, k=4)` | Hybrid search over the public help docs. Returns passages with their URLs to cite. |
 | `get_refund_status(order_id)` | Refund status, amount and expected date for one of the signed-in user's own orders. |
+| `create_ticket(subject, details, idempotency_key)` | Opens a support ticket, saved in `tickets.json`. Only exists when `RECEIPTS_ENABLE_CREATE_TICKET=1`. |
 
-- **The model can't choose whose data it sees.** Neither tool has an access or user argument: search is fixed to public docs, and the user comes from `RECEIPTS_USER_ID`, which the client app sets when it starts the server. A hosted version would take the user from their OAuth token instead.
+- **The model can't choose whose data it sees.** No tool has an access or user argument: search is fixed to public docs, and the user comes from `RECEIPTS_USER_ID`, which the client app sets when it starts the server. A hosted version would take the user from their OAuth token instead.
 - **"Not yours" and "doesn't exist" get the same reply**, so nobody can probe which order ids are real.
 - **Only the needed fields are returned**, never the whole order record.
+- **A retry can't open a second ticket.** The same `idempotency_key` returns the ticket it already made. Keys are per user, so reusing someone else's key never returns their ticket.
+- **With the flag off, the model never sees `create_ticket`**, which beats showing it and then refusing.
 
 To add it to Claude Code, do the local setup above (no API key needed for this part), then from `api/` with the venv active:
 
 ```bash
-python try_mcp.py               # checks both tools, prints "ok"
+python try_mcp.py               # checks all the tools, prints "ok"
 claude mcp add receipts --env RECEIPTS_USER_ID=user-ana -- "$(which python)" "$PWD/mcp_server.py"
 ```
 
-Then ask "what's the refund status of ord-1001?". `ord-2001` belongs to the other fake user, `user-ben`, so it comes back as not found.
+Then ask "what's the refund status of ord-1001?". `ord-2001` belongs to the other fake user, `user-ben`, so it comes back as not found. To turn on tickets, add `--env RECEIPTS_ENABLE_CREATE_TICKET=1` right after the other `--env`.
 
 ## Trade-offs and what I'd do next
 

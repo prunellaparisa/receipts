@@ -1,0 +1,7 @@
+[
+  {"order_id": "ord-1001", "user_id": "user-ana", "product": "Yap Plus", "amount": "A$7.99", "refund_status": "approved", "expected_by": "2027-01-08"},
+  {"order_id": "ord-1002", "user_id": "user-ana", "product": "Yap Eats", "amount": "A$32.50", "refund_status": "none", "expected_by": null},
+  {"order_id": "ord-1003", "user_id": "user-ana", "product": "Yap Plus", "amount": "A$79.99", "refund_status": "paid", "expected_by": "2026-12-11"},
+  {"order_id": "ord-2001", "user_id": "user-ben", "product": "Yap Eats", "amount": "NZ$41.00", "refund_status": "requested", "expected_by": null},
+  {"order_id": "ord-2002", "user_id": "user-ben", "product": "Yap Plus", "amount": "NZ$8.99", "refund_status": "approved", "expected_by": "2027-01-06"}
+]

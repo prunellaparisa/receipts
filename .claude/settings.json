@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__receipts__search_docs",
+      "mcp__receipts__get_refund_status"
+    ]
+  }
+}

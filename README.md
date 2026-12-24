@@ -99,11 +99,15 @@ python ../evals/run_answers.py --out answers-local.json         # about $0.41
 - **Only the needed fields are returned**, never the whole order record.
 - **A retry can't open a second ticket.** The same `idempotency_key` returns the ticket it already made. Keys are per user, so reusing someone else's key never returns their ticket.
 - **With the flag off, the model never sees `create_ticket`**, which beats showing it and then refusing.
+- **The "yes" lives in the client app, not the server.** The two read tools are allow-listed in `.claude/settings.json` and `create_ticket` isn't, so by default Claude Code asks before opening a ticket. The server can't see the human, so it can't be the one asking.
+
+**What surprised me:** Claude followed a help doc over my tool description. The doc says to tap "Talk to a person", so I fixed the description to say that this tool is that button.
 
 To add it to Claude Code, do the local setup above (no API key needed for this part), then from `api/` with the venv active:
 
 ```bash
-python try_mcp.py               # checks all the tools, prints "ok"
+pip install -r requirements-dev.txt   # adds pytest
+pytest -q                             # tests all the tools
 claude mcp add receipts --env RECEIPTS_USER_ID=user-ana -- "$(which python)" "$PWD/mcp_server.py"
 ```
 
@@ -116,6 +120,9 @@ Then ask "what's the refund status of ord-1001?". `ord-2001` belongs to the othe
 - **Cheaper model.** Claude Haiku 5.5 costs about 40x less per token. The evals can show whether quality holds.
 - **Cold starts.** When scaled to zero, a new instance takes around 15 seconds to start. `--min-instances 1` fixes that, but costs money while idle.
 - **Rate-limit counts live in memory**, which only works with one instance, and a burst across the minute reset can reach double the limit. At scale I'd use a token bucket in Redis.
+- **The MCP server is local only**, because it runs over stdio. A hosted version needs Streamable HTTP and OAuth, with the user taken from the token.
+- **Tickets live in a JSON file with a lock**, which is fine for a demo. For real use I'd move them to SQLite or Postgres.
+- **The idempotency key only protects a retry of the same call.** If the model decides again and sends a new key, that's a new ticket.
 
 ## About the data
 

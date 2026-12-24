@@ -84,6 +84,28 @@ python ../evals/run_retrieval.py --out retrieval-local.json     # free
 python ../evals/run_answers.py --out answers-local.json         # about $0.41
 ```
 
+## MCP server
+
+`api/mcp_server.py` lets an MCP client such as Claude Code or Claude Desktop use Receipts as tools. It runs locally over stdio, and both tools are marked read-only.
+
+| Tool | What it does |
+|---|---|
+| `search_docs(query, k=4)` | Hybrid search over the public help docs. Returns passages with their URLs to cite. |
+| `get_refund_status(order_id)` | Refund status, amount and expected date for one of the signed-in user's own orders. |
+
+- **The model can't choose whose data it sees.** Neither tool has an access or user argument: search is fixed to public docs, and the user comes from `RECEIPTS_USER_ID`, which the client app sets when it starts the server. A hosted version would take the user from their OAuth token instead.
+- **"Not yours" and "doesn't exist" get the same reply**, so nobody can probe which order ids are real.
+- **Only the needed fields are returned**, never the whole order record.
+
+To add it to Claude Code, do the local setup above (no API key needed for this part), then from `api/` with the venv active:
+
+```bash
+python try_mcp.py               # checks both tools, prints "ok"
+claude mcp add receipts --env RECEIPTS_USER_ID=user-ana -- "$(which python)" "$PWD/mcp_server.py"
+```
+
+Then ask "what's the refund status of ord-1001?". `ord-2001` belongs to the other fake user, `user-ben`, so it comes back as not found.
+
 ## Trade-offs and what I'd do next
 
 - **Chunks can split mid-sentence.** The App Store refund rule is cut in half, so some refund answers say the docs don't cover it, and the evals still pass them. Next: split at headings, and add an eval question that catches this.
@@ -94,6 +116,6 @@ python ../evals/run_answers.py --out answers-local.json         # about $0.41
 
 ## About the data
 
-Yap is a fictional social app (posts, DMs, Yap Plus, a Creator Program, Yap Eats). The corpus has 41 public help articles and 8 staff-only runbooks, with deliberate traps: an outdated archived policy, staff-only numbers, a hidden prompt injection, error codes and look-alike topics.
+Yap is a fictional social app (posts, DMs, Yap Plus, a Creator Program, Yap Eats). The corpus has 41 public help articles and 8 staff-only runbooks, with deliberate traps: an outdated archived policy, staff-only numbers, a hidden prompt injection, error codes and look-alike topics. `data/orders.json` has 5 made-up orders across 2 users for the MCP server.
 
 The runbooks are public in this repo because the data is fictional; the access control being demonstrated is in the API.

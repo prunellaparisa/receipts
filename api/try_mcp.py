@@ -2,6 +2,8 @@ import asyncio
 import importlib
 import json
 import os
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -94,6 +96,14 @@ async def main():
     del os.environ["RECEIPTS_ENABLE_CREATE_TICKET"]
     async with Client(importlib.reload(mcp_server).server) as c:
         assert {t.name for t in (await c.list_tools()).tools} == {"search_docs", "get_refund_status"}
+
+    # Started without a user, the server must exit with a clear message instead of failing on every call.
+    for user in ({}, {"RECEIPTS_USER_ID": " "}):
+        env = {k: v for k, v in os.environ.items() if k != "RECEIPTS_USER_ID"} | user
+        run = subprocess.run([sys.executable, mcp_server.__file__], env=env, stdin=subprocess.DEVNULL,
+                             capture_output=True, text=True, timeout=60)
+        assert run.returncode == 1 and "RECEIPTS_USER_ID" in run.stderr, run
+        assert run.stdout == "", "stdout is only for MCP messages"
     print("ok")
 
 
